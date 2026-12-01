@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190b19">
+<title>For Sakshi ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+ --bg:#190b19;--pink:#ffb4cb;--rose:#e879a3;
+ --cream:#fff0e9;--muted:#d8b8c5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:radial-gradient(ellipse at 50% 0%,#55213e 0%,#241021 43%,#100812 100%);
+ color:var(--cream);font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;min-height:100vh;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 10% 30%,#f58bb51a,transparent 35%),
+ radial-gradient(circle at 90% 80%,#9e4b9b20,transparent 35%);
+}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{position:absolute;top:-30px;animation:fall linear infinite;opacity:.65}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg)}}
+.wrap{width:min(850px,92%);margin:auto;position:relative;z-index:2}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 0}
+.eyebrow{letter-spacing:5px;font-size:10px;color:var(--pink);text-transform:uppercase}
+h1{
+ font-family:'Cormorant Garamond',serif;font-weight:400;
+ font-size:clamp(65px,17vw,125px);line-height:.9;
+ margin:27px 0;color:#ffe5ed;
+ text-shadow:0 0 45px #ff8eb74a;
+}
+h1 em{color:var(--pink);font-weight:400}
+.subtitle{font-family:'Cormorant Garamond',serif;font-size:24px;color:#f7cbd9;line-height:1.5}
+.small{font-size:12px;color:var(--muted);line-height:1.9}
+.btn{
+ border:1px solid #ffb4cb75;background:linear-gradient(120deg,#e879a3,#9e477c);
+ color:white;padding:15px 25px;border-radius:50px;
+ font-size:12px;letter-spacing:1px;cursor:pointer;
+ box-shadow:0 10px 35px #e879a333;transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #e879a366}
+.section{padding:85px 0;text-align:center}
+.section-title{font:400 clamp(36px,8vw,57px)/1.1 'Cormorant Garamond',serif;margin:18px 0}
+.section-title em{color:var(--pink)}
+.card{
+ background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+ border:1px solid #ffc0d51e;border-radius:25px;
+ padding:30px 24px;backdrop-filter:blur(15px);
+ box-shadow:0 15px 55px #00000025;
+}
+.message{font:italic 24px/1.6 'Cormorant Garamond',serif;color:#ffe0e9}
+.divider{width:65px;height:1px;background:var(--rose);margin:25px auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:27px}
+.care{
+ padding:22px 13px;border-radius:19px;
+ background:#ffffff09;border:1px solid #ffc0d51e;
+}
+.care .emoji{font-size:29px;margin-bottom:12px}
+.care h3{font:500 21px 'Cormorant Garamond',serif;color:#ffd9e5}
+.care p{font-size:11px;line-height:1.8;color:var(--muted);margin-top:7px}
+.moods{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.mood{
+ background:#ffffff0b;border:1px solid #ffc0d544;
+ border-radius:30px;padding:12px 17px;color:#ffe6ed;cursor:pointer;
+}
+.mood:active{background:#b95880}
+#response{min-height:80px;margin-top:20px}
+.letter{font:21px/1.8 'Cormorant Garamond',serif;color:#ffe1eb;text-align:left}
+.letter strong{color:var(--pink)}
+footer{padding:45px 0 60px;text-align:center;color:#c99aac;font-size:11px;letter-spacing:2px}
+.hidden{display:none}
+.reveal{animation:reveal .8s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.heart{font-size:35px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.checks{text-align:left;margin-top:20px}
+.checks label{display:block;padding:14px 5px;border-bottom:1px solid #ffffff12;color:#f4d6e0;font-size:13px}
+.checks input{accent-color:#e879a3;margin-right:10px}
+@media(max-width:500px){
+ .section{padding:65px 0}.grid{gap:9px}
+ .care{padding:19px 9px}.card{padding:25px 18px}
+}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+
+<header class="hero wrap">
+ <div>
+  <div class="eyebrow">A little universe made for you</div>
+  <div class="heart">♡</div>
+  <h1>Hey,<br><em>Sakshi.</em></h1>
+  <p class="subtitle">Aaj bas tumhara khayal rakhna hai. ❤️</p>
+  <p class="small" style="margin:15px 0 28px">
+   No pressure. No expectations.<br>
+   Just a little love, made especially for you.
+  </p>
+  <button class="btn" onclick="document.getElementById('care').scrollIntoView({behavior:'smooth'})">
+   OPEN YOUR LITTLE WORLD ♡
+  </button>
+ </div>
+</header>
+
+<main>
+<section class="section wrap" id="care">
+ <div class="eyebrow">01 — A gentle reminder</div>
+ <h2 class="section-title">Dear <em>Sakshi,</em></h2>
+ <div class="card">
+  <p class="message">
+   "I know these days might not be the easiest.
+   Maybe cramps, mood swings, tiredness…
+   But sweetheart, you don't have to pretend
+   to be okay all the time."
+  </p>
+  <div class="divider"></div>
+  <p class="small">
+   Aaj strong banne ki zaroorat nahi hai.
+   Rest karo, apna khayal rakho.
+   Tumhari comfort bhi important hai. 🥺
+  </p>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="eyebrow">02 — Your comfort corner</div>
+ <h2 class="section-title">A little care,<br><em>a lot of love.</em></h2>
+ <div class="grid">
+  <div class="care">
+   <div class="emoji">☕</div>
+   <h3>Something Warm</h3>
+   <p>Warm drink ya hot chocolate. Jo tumhe achha lage.</p>
+  </div>
+  <div class="care">
+   <div class="emoji">🧸</div>
+   <h3>Cozy Time</h3>
+   <p>Favourite blanket, comfortable clothes and some rest.</p>
+  </div>
+  <div class="care">
+   <div class="emoji">🌷</div>
+   <h3>Be Gentle</h3>
+   <p>Khud par pressure mat daalo. Aaram se apna din bitana.</p>
+  </div>
+  <div class="care">
+   <div class="emoji">💗</div>
+   <h3>You're Precious</h3>
+   <p>Bad mood ho ya low energy, tum utni hi special ho.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="eyebrow">03 — Your tiny checklist</div>
+ <h2 class="section-title">Today's <em>self-love.</em></h2>
+ <div class="card checks">
+  <label><input type="checkbox"> Paani piya? 💧</label>
+  <label><input type="checkbox"> Kuch tasty khaya? 🍓</label>
+  <label><input type="checkbox"> Thoda rest kiya? 🛌</label>
+  <label><input type="checkbox"> Khud ko smile di? 🌸</label>
+  <label><input type="checkbox"> Apne aap ko pyaar diya? ❤️</label>
+ </div>
+ <p class="small" style="margin-top:18px">No pressure, sweetheart. Ye competition nahi hai. ♡</p>
+</section>
+
+<section class="section wrap">
+ <div class="eyebrow">04 — Tell me how you feel</div>
+ <h2 class="section-title">What's your <em>mood?</em></h2>
+ <p class="small">Choose your mood. I have something for you.</p>
+ <div class="moods">
+  <button class="mood" onclick="mood('happy')">😊 Happy</button>
+  <button class="mood" onclick="mood('sad')">🥺 Sad</button>
+  <button class="mood" onclick="mood('angry')">😤 Angry</button>
+  <button class="mood" onclick="mood('tired')">😴 Tired</button>
+  <button class="mood" onclick="mood('love')">🥰 Need Love</button>
+ </div>
+ <div class="card" id="response">
+  <p class="message">Your feelings are welcome here. ♡</p>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="eyebrow">05 — Something from my heart</div>
+ <h2 class="section-title">One last <em>thing...</em></h2>
+ <div class="card">
+  <div class="heart">💌</div>
+  <p class="message" style="margin:15px 0">
+   "Can I tell you a little secret?"
+  </p>
+  <button class="btn" onclick="openLetter()">OPEN MY LETTER ♡</button>
+  <div id="letter" class="hidden" style="margin-top:28px">
+   <div class="divider"></div>
+   <p class="letter">
+    Dear Sakshi,<br><br>
+    I wish I could make every uncomfortable moment
+    a little easier for you.<br><br>
+    I wish I could send you your favourite chocolate,
+    bring you something warm and remind you to rest.<br><br>
+    But until then, here's a little reminder:
+    <strong>You are loved, you are beautiful,
+    and you deserve softness every single day.</strong><br><br>
+    You don't need to smile just for me.
+    You don't need to hide your pain.
+    Just be yourself, okay?<br><br>
+    Get well, my favourite human. ❤️<br><br>
+    <strong>With all my love,<br>Your Aryan ♡</strong>
+   </p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ MADE WITH LOVE, JUST FOR SAKSHI ♡<br><br>
+ <span style="font-family:'Cormorant Garamond';font-size:22px;color:#ffb4cb">
+  You deserve all the love in the world.
+ </span>
+</footer>
+
+<script>
+const messages={
+ happy:"Awww! Keep that beautiful smile, Sakshi. You deserve all the happiness in this world. 💗",
+ sad:"Come here, virtual hug! 🫂 You don't have to explain everything. It's okay to have a difficult day. I'm sending you the biggest hug.",
+ angry:"Okay princess, today the world can wait. 😭 Take a breath, get comfy and remember: your feelings are valid. ❤️",
+ tired:"Rest, baby. No extra work, no pressure. You deserve a peaceful little nap. 🧸",
+ love:"Sending you a thousand hugs, endless kisses and one very big reminder: YOU ARE SO SPECIAL. 💋"
+};
+function mood(type){
+ const box=document.getElementById('response');
+ box.innerHTML='<p class="message reveal">'+messages[type]+'</p>';
+}
+function openLetter(){
+ const el=document.getElementById('letter');
+ el.classList.remove('hidden');
+ el.classList.add('reveal');
+ el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const container=document.getElementById('petals');
+const symbols=['🌸','♡','✿','💗'];
+for(let i=0;i<22;i++){
+ const p=document.createElement('span');
+ p.className='petal';
+ p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(9+Math.random()*12)+'s';
+ p.style.animationDelay=(-Math.random()*18)+'s';
+ p.style.fontSize=(10+Math.random()*13)+'px';
+ container.appendChild(p);
+}
+</script>
+</body>
+</html>
