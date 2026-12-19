@@ -3,448 +3,561 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09040a">
-<title>Sakshi | Unfinished Story</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08070c">
+<title>SAKSHI — Beyond Every Pixel</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:#09040a;color:#fff;
- font-family:Montserrat,sans-serif;
+ background:#08070c;color:#fff;
+ font-family:Outfit,sans-serif;
  overflow-x:hidden;
 }
-:root{--pink:#ff75ad;--rose:#ffb5d0}
-button{font-family:inherit;cursor:pointer}
-section{position:relative;min-height:100vh;overflow:hidden}
+:root{--pink:#ff6ba8;--soft:#ffc4dc;--muted:#bba5b7}
+button{font:inherit;cursor:pointer}
+section{position:relative;overflow:hidden}
 #hero{
  min-height:100svh;display:flex;align-items:center;
  justify-content:center;text-align:center;
- background:#100710;
+ background:#08070c;
 }
-#heroVideo{
- position:absolute;width:100%;height:100%;inset:0;
- object-fit:cover;opacity:.45;
+#videoBg{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;opacity:.48;
 }
-.overlay{
+.hero-shade{
  position:absolute;inset:0;
- background:linear-gradient(180deg,#08030a55,#10040c55 50%,#09040a);
+ background:linear-gradient(180deg,#08070c55,#08070c35 40%,#08070c);
 }
-.hero-content{position:relative;z-index:2;padding:25px}
-.tag{
- font-size:9px;letter-spacing:7px;color:#ffb2d0;
+.orb{
+ position:absolute;width:280px;height:280px;
+ border-radius:50%;background:#ff3d9930;
+ filter:blur(90px);pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;padding:20px}
+.overline{
+ font-size:9px;letter-spacing:7px;color:#ffc0da;
  text-transform:uppercase;
 }
-.hero-name{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(75px,18vw,160px);
- font-weight:500;letter-spacing:5px;
- background:linear-gradient(120deg,#fff,#ff80b8,#ffe1e9,#d68ba9);
- background-size:300%;
- -webkit-background-clip:text;color:transparent;
- animation:shine 5s infinite;
- filter:drop-shadow(0 0 25px #ff5b9b55);
+.hero-title{
+ font-size:clamp(75px,18vw,155px);
+ font-weight:800;letter-spacing:-7px;
+ line-height:1;
+ color:transparent;
+ -webkit-text-stroke:1px #ffd7e8;
+ text-shadow:0 0 45px #ff4e9c55;
+ animation:heroGlow 4s ease-in-out infinite alternate;
 }
-@keyframes shine{
- 0%,100%{background-position:0%}
- 50%{background-position:100%}
+@keyframes heroGlow{
+ to{text-shadow:0 0 70px #ff4e9c99,0 0 120px #ff4e9c33}
 }
-.hero-line{
- font:italic clamp(18px,4vw,28px) 'Cormorant Garamond',serif;
- color:#ffe0eb;margin-top:10px;
+.hero-title span{
+ background:linear-gradient(110deg,#fff,#ff80b6,#fff0f7);
+ -webkit-background-clip:text;
 }
-.hero-bottom{
- position:absolute;bottom:35px;left:0;right:0;
- color:#ffb5d0;font-size:9px;letter-spacing:4px;
- animation:pulse 2s infinite;
+.hero-caption{
+ font:italic clamp(19px,4vw,29px) 'Cormorant Garamond',serif;
+ color:#f3c5d9;margin-top:25px;
 }
-@keyframes pulse{50%{opacity:.4}}
-.glow{
- position:absolute;width:250px;height:250px;border-radius:50%;
- background:#ff438b30;filter:blur(90px);
- pointer-events:none;
+.scroll-hint{
+ position:absolute;bottom:30px;left:0;right:0;
+ font-size:9px;letter-spacing:4px;color:#e8a9c5;
+ animation:blink 2s infinite;
 }
-#nameScene{
- min-height:100svh;display:grid;place-items:center;
- text-align:center;
- background:radial-gradient(ellipse at center,#3c102b,#160815 50%,#09040a);
- padding:30px 15px;
+@keyframes blink{50%{opacity:.3}}
+#story{
+ min-height:100svh;padding:100px 18px;
+ display:flex;align-items:center;justify-content:center;
+ background:
+ radial-gradient(ellipse at 50% 40%,#40132f 0%,#180b19 48%,#08070c 85%);
 }
-.name-wrap{position:relative;z-index:2;width:100%}
-.mini{font-size:9px;letter-spacing:5px;color:#ffb1cf}
-#nameText{
- font:clamp(29px,8vw,75px) 'Cormorant Garamond',serif;
- color:#ffe0ed;margin:45px auto;
- min-height:110px;
- text-shadow:0 0 30px #ff5d9c;
+.story-wrap{width:100%;max-width:800px;text-align:center}
+.micro{
+ font-size:9px;letter-spacing:5px;color:#ff9fc6;
 }
-.name-sub{
- font:italic 20px 'Cormorant Garamond',serif;
- color:#d9a6bd;
+.story-title{
+ font:clamp(35px,8vw,70px) 'Cormorant Garamond',serif;
+ color:#ffe3ee;margin:18px 0 40px;
 }
-#nameNext{
- margin-top:35px;opacity:0;pointer-events:none;
- transition:1s;
+#lines{
+ display:flex;flex-direction:column;
+ align-items:center;gap:8px;
+ min-height:100px;
 }
-#nameNext.show{opacity:1;pointer-events:auto}
-.btn{
- border:1px solid #ff9bc4;
- padding:15px 26px;border-radius:50px;
- background:linear-gradient(120deg,#e94891,#792452);
+.reveal-line{
+ width:100%;font:clamp(19px,5vw,37px) 'Cormorant Garamond',serif;
+ color:#ffd7e7;
+ opacity:0;transform:translateY(24px);
+ filter:blur(5px);
+ animation:lineIn .8s forwards;
+ text-shadow:0 0 20px #ff69a555;
+}
+@keyframes lineIn{
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.reveal-line.final{
+ font-size:clamp(29px,7vw,55px);
+ color:#ff9ec9;margin-top:22px;
+}
+#lastWords{
+ display:none;margin-top:35px;
+ font:italic clamp(33px,8vw,65px) 'Cormorant Garamond',serif;
+ color:#ffb5d2;line-height:1.25;
+ text-shadow:0 0 35px #ff5b9b;
+ animation:lineIn 1.2s forwards;
+}
+.pill{
+ display:inline-block;padding:15px 26px;
+ border:1px solid #ff9ac3;border-radius:50px;
+ background:linear-gradient(120deg,#ff4f99,#78265e);
  color:white;font-size:10px;letter-spacing:2px;
- box-shadow:0 0 30px #ff4e9950;
+ box-shadow:0 0 28px #ff48994a;
  transition:.3s;
 }
-.btn:hover{transform:translateY(-4px);box-shadow:0 0 40px #ff4e9980}
-#memories{
- padding:100px 18px;
- background:linear-gradient(180deg,#09040a,#200b1c,#09040a);
+.pill:hover{transform:translateY(-4px) scale(1.03)}
+#continueStory{
+ opacity:0;pointer-events:none;margin-top:35px;
+ transition:1s;
 }
-.section-head{text-align:center;margin-bottom:45px}
-.section-head h2{
- font:clamp(43px,9vw,75px) 'Cormorant Garamond',serif;
- color:#ffb2d0;font-weight:400;
+#continueStory.show{opacity:1;pointer-events:auto}
+#gallery{
+ padding:100px 17px 120px;
+ background:linear-gradient(180deg,#08070c,#170916,#08070c);
 }
-.section-head p{
- color:#bfa3b3;font-size:10px;
- letter-spacing:2px;margin-top:10px;
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:#ff9fc6;letter-spacing:5px;font-size:9px}
+.heading h2{
+ font:clamp(43px,9vw,76px) 'Cormorant Garamond',serif;
+ color:#ffd3e5;margin-top:13px;
 }
-.memory-grid{
+.heading p{font-size:10px;color:#bda6b6;margin-top:12px}
+.photo-grid{
  max-width:1050px;margin:auto;
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
-.memory{
+.photo-card{
  position:relative;aspect-ratio:3/4;
- overflow:hidden;border-radius:7px;
- background:#291326;border:1px solid #ffb4d022;
+ overflow:hidden;background:#1b101b;
+ border:1px solid #ff8ebd33;
+ border-radius:9px;
 }
-.memory:nth-child(3n+2){transform:translateY(22px)}
-.memory img{
+.photo-card:nth-child(4n+2){transform:translateY(23px)}
+.photo-card img{
  width:100%;height:100%;object-fit:cover;
- transition:1s;opacity:.9;
+ transition:1s;display:block;
 }
-.memory:hover img{transform:scale(1.12);opacity:1}
-.memory:after{
- content:"";position:absolute;inset:40% 0 0;
- background:linear-gradient(transparent,#09040a);
+.photo-card:hover img{transform:scale(1.1)}
+.photo-card:after{
+ content:"";position:absolute;inset:45% 0 0;
+ background:linear-gradient(transparent,#08070cdd);
+ pointer-events:none;
 }
-.memory span{
- position:absolute;bottom:14px;left:13px;
- z-index:2;font:italic 20px 'Cormorant Garamond',serif;
+.photo-number{
+ position:absolute;bottom:14px;left:13px;z-index:2;
+ font-size:10px;letter-spacing:2px;
 }
-@media(min-width:700px){
- .memory-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+.photo-missing{
+ position:absolute;inset:0;display:flex;
+ align-items:center;justify-content:center;
+ flex-direction:column;gap:12px;
+ padding:12px;text-align:center;
+ color:#d7afc2;font-size:11px;
+ background:linear-gradient(145deg,#281325,#100b14);
 }
-#letter{
- min-height:100svh;display:grid;place-items:center;
- padding:75px 20px;
+.photo-missing b{color:#ff9ec7;font-size:22px}
+@media(min-width:650px){
+ .photo-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+}
+#note{
+ min-height:100svh;padding:90px 18px;
+ display:grid;place-items:center;
  background:
- linear-gradient(#120610c9,#120610ed),
- url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1600&q=85") center/cover fixed;
+ linear-gradient(#0c0710b5,#0c0710e8),
+ url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85") center/cover;
 }
-.letter-card{
- width:100%;max-width:650px;
+.note-card{
+ width:100%;max-width:680px;
  padding:clamp(28px,7vw,65px);
- background:#ffffff0b;
- border:1px solid #ffb2d044;
- backdrop-filter:blur(15px);
- box-shadow:0 20px 90px #0008;
  text-align:center;
+ background:#ffffff0b;
+ backdrop-filter:blur(17px);
+ border:1px solid #ffc0da40;
+ box-shadow:0 20px 100px #0008;
 }
-.letter-icon{font-size:38px;margin-bottom:25px}
-.letter-card h2{
- font:italic clamp(36px,8vw,58px) 'Cormorant Garamond',serif;
- color:#ffc0d8;margin-bottom:25px;
+.note-top{font-size:40px;margin-bottom:20px}
+.note-card h2{
+ font:italic clamp(38px,8vw,65px) 'Cormorant Garamond',serif;
+ color:#ffb3d0;margin-bottom:25px;
 }
-.letter-card p{
- font:18px/1.9 'Cormorant Garamond',serif;
- color:#f1d6e2;
+.note-card p{
+ font:19px/1.85 'Cormorant Garamond',serif;
+ color:#f4dbe6;
 }
-.letter-sign{
- margin:30px 0;color:#ff9fc6;
- font:italic 23px 'Cormorant Garamond',serif;
+.signature{
+ margin:30px 0;color:#ff9bc6;
+ font:italic 24px 'Cormorant Garamond',serif;
 }
-#answerReveal{
+#answer{
  display:none;margin-top:35px;
- animation:fadeUp 1s ease;
+ animation:lineIn 1s forwards;
 }
-#answerReveal h3{
- font:italic clamp(35px,8vw,58px) 'Cormorant Garamond',serif;
- color:#ffb2d0;
- text-shadow:0 0 25px #ff5b9b55;
+#answer h3{
+ font:clamp(36px,8vw,62px) 'Cormorant Garamond',serif;
+ color:#ffacd0;
+ text-shadow:0 0 30px #ff509b77;
 }
-#answerReveal p{font-size:12px;margin-top:15px;color:#f3c8d9}
-@keyframes fadeUp{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
-}
+#answer p{font-size:12px;color:#f1ccdc;margin:15px 0 25px}
 #question{
- min-height:100svh;display:grid;place-items:center;
- text-align:center;padding:25px;
- background:radial-gradient(circle at center,#42132f,#170714 60%,#09040a);
+ min-height:100svh;padding:30px;
+ display:grid;place-items:center;text-align:center;
+ background:radial-gradient(ellipse at center,#43142f,#160a17 55%,#08070c);
 }
-.question-inner{width:100%;max-width:600px}
-.big-heart{
- font-size:75px;display:block;
- animation:beat 1.4s infinite;
- filter:drop-shadow(0 0 25px #ff5b9b);
+.question-card{width:100%;max-width:600px}
+.question-card .heart{
+ display:block;font-size:80px;
+ animation:heartBeat 1.3s infinite;
 }
-@keyframes beat{50%{transform:scale(1.2)}}
-.question-inner h2{
- font:clamp(48px,10vw,85px) 'Cormorant Garamond',serif;
- color:#ffb0cf;margin:20px 0;
+@keyframes heartBeat{50%{transform:scale(1.2)}}
+.question-card h2{
+ font:clamp(49px,10vw,88px) 'Cormorant Garamond',serif;
+ color:#ffb5d2;margin:20px 0;
 }
-.question-inner p{font-size:11px;color:#d5adbf;margin-bottom:35px}
-.choice-area{
- height:90px;position:relative;
- display:flex;align-items:center;justify-content:center;gap:20px;
+.question-card p{font-size:11px;color:#d5b4c6;margin-bottom:30px}
+.choices{
+ height:100px;position:relative;
+ display:flex;justify-content:center;align-items:center;gap:20px;
 }
-#yes{background:linear-gradient(120deg,#f34d99,#922b6a)}
 #no{
- background:#29202a;border:1px solid #aaa;
- box-shadow:none;position:relative;
+ background:#211a25;border:1px solid #9c8398;
+ box-shadow:none;
 }
-#result{
+#yes{background:linear-gradient(120deg,#ff5c9e,#97245e)}
+#celebration{
  display:none;position:fixed;inset:0;z-index:100;
- background:radial-gradient(circle,#531332,#10040c);
  align-items:center;justify-content:center;
  text-align:center;padding:25px;
+ background:radial-gradient(circle,#521335,#09050c);
 }
-#result h1{
- font:clamp(48px,11vw,85px) 'Cormorant Garamond',serif;
- color:#ffb2d0;
+#celebration h1{
+ font:clamp(48px,11vw,88px) 'Cormorant Garamond',serif;
+ color:#ffb4d2;
 }
-#result p{font-size:12px;line-height:2;margin-top:20px}
-.music{
- position:fixed;z-index:50;bottom:18px;right:17px;
- width:48px;height:48px;border-radius:50%;
- border:1px solid #ffb2d0;background:#281022;
- color:white;font-size:18px;
- box-shadow:0 0 25px #ff5b9b55;
+#celebration p{font-size:12px;line-height:2;margin-top:20px}
+.music-btn{
+ position:fixed;right:17px;bottom:18px;z-index:50;
+ width:49px;height:49px;border-radius:50%;
+ border:1px solid #ff9fc7;background:#21101f;
+ color:white;font-size:20px;
+ box-shadow:0 0 25px #ff4f9955;
 }
-.music.playing{animation:beat 1s infinite}
+.music-btn.active{animation:heartBeat 1s infinite}
 footer{
- text-align:center;padding:25px;background:#080308;
- color:#a78398;font-size:9px;letter-spacing:3px;
+ padding:25px;text-align:center;
+ background:#08050a;color:#9f8095;
+ font-size:9px;letter-spacing:3px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- CINEMATIC OPENING -->
+<!-- CINEMATIC START -->
 <section id="hero">
-<video id="heroVideo" autoplay muted loop playsinline>
+<video id="videoBg" autoplay muted loop playsinline>
 <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4">
 </video>
-<div class="overlay"></div>
-<div class="glow" style="top:15%;left:5%"></div>
-<div class="glow" style="bottom:10%;right:0"></div>
+<div class="hero-shade"></div>
+<div class="orb" style="top:10%;left:0"></div>
+<div class="orb" style="bottom:0;right:0"></div>
 
 <div class="hero-content">
-<div class="tag">ONE NAME • A MILLION FEELINGS</div>
-<h1 class="hero-name">SAKSHI</h1>
-<p class="hero-line">Some stories are felt, not told. 💗</p>
+<div class="overline">A WORLD THAT FEELS LIKE YOU</div>
+<h1 class="hero-title"><span>SAKSHI</span></h1>
+<p class="hero-caption">Not just a name. A whole universe. 💗</p>
 </div>
-<div class="hero-bottom">SCROLL TO FEEL THE STORY ↓</div>
+<div class="scroll-hint">SCROLL DOWN • YOUR STORY BEGINS ↓</div>
 </section>
 
-<!-- LETTER ANIMATION -->
-<section id="nameScene">
-<div class="name-wrap">
-<div class="mini">THIS LITTLE STORY HAS YOUR NAME</div>
-<div id="nameText">S💐</div>
-<p class="name-sub">And every letter has a feeling...</p>
-<button class="btn" id="nameNext" onclick="goMemories()">
-DISCOVER OUR LITTLE WORLD ↓
+<!-- VERTICAL TEXT ANIMATION -->
+<section id="story">
+<div class="story-wrap">
+<div class="micro">EVERY LETTER HAS A FEELING</div>
+<h2 class="story-title">A name written by heart.</h2>
+<div id="lines"></div>
+<div id="lastWords">
+I LOVE YOU SO MUCH<br>
+MERA BACCHA 💐✨
+</div>
+<button class="pill" id="continueStory" onclick="goGallery()">
+ENTER OUR MEMORIES ↓
 </button>
 </div>
 </section>
 
-<!-- PHOTO STORY -->
-<section id="memories">
-<div class="section-head">
-<h2>Little Pieces of You</h2>
-<p>15 PHOTOS • 15 LITTLE MOMENTS • ENDLESS FEELINGS</p>
+<!-- 15 PHOTOS -->
+<section id="gallery">
+<div class="heading">
+<small>YOUR LITTLE UNIVERSE</small>
+<h2>Every Frame, A Feeling.</h2>
+<p>15 MOMENTS • INFINITE MEMORIES</p>
 </div>
-<div class="memory-grid" id="memoryGrid"></div>
+<div class="photo-grid" id="photoGrid"></div>
 </section>
 
-<!-- PERSONAL NOTE -->
-<section id="letter">
-<div class="letter-card">
-<div class="letter-icon">💌</div>
-<div class="mini">A NOTE FROM MY HEART</div>
+<!-- NOTE -->
+<section id="note">
+<div class="note-card">
+<div class="note-top">✉️</div>
+<div class="micro">SOMETHING I WANTED TO SAY</div>
 <h2>Dear Sakshi...</h2>
-
 <p>
-Pata nahi kaise samjhaun ki tum mere liye kitni special ho.
-Kabhi kabhi kuch log bina kisi wajah ke chehre par smile le aate hain.
-Tum bhi unhi khoobsurat ehsaason mein se ek ho.
+Kabhi kabhi kisi insaan ko batana mushkil hota hai
+ki woh kitna special hai.
 
-Main koi perfect kahani nahi likh sakta,
-lekin agar kabhi apni kahani likhne ka mauka mila,
-toh usmein tumhara naam zaroor hoga.
+Tumhari ek smile, ek chhoti si baat,
+aur tumhara saath — ye sab mere liye bahut maayne rakhta hai.
 
-Bas itna kehna tha...
-tumhari khushi mere liye bahut maayne rakhti hai. 🌸
+Main tumse koi badi cheez nahi maangta.
+Bas chahta hoon ki zindagi ke khoobsurat palon mein
+tumhara saath ho.
+
+Kuch ehsaas lafzon se bade hote hain...
+aur tum unhi mein se ek ho. 🌸
 </p>
+<div class="signature">A little place in my heart, always. 💗</div>
 
-<div class="letter-sign">With lots of feelings... 💗</div>
-
-<button class="btn" onclick="revealAnswer()">
-ACHHA, EK BAAT BATAUN? 😩
+<button class="pill" onclick="showAnswer()">
+AB BATAO, KYA CHAHIYE? 😩
 </button>
 
-<div id="answerReveal">
+<div id="answer">
 <h3>BAS AAPKA SAATH 🫂❤️</h3>
-<p>Na koi perfect moment, na koi badi demand... bas aapka saath. 💐</p>
-<button class="btn" style="margin-top:25px"
-onclick="document.getElementById('question').scrollIntoView()">
-EK AAKHRI SAWAAL 💞
-</button>
+<p>Na koi gift, na koi promise... bas aapka saath. 💐</p>
+<button class="pill" onclick="goQuestion()">ONE LAST QUESTION 💞</button>
 </div>
 </div>
 </section>
 
 <!-- FINAL QUESTION -->
 <section id="question">
-<div class="question-inner">
-<span class="big-heart">💗</span>
-<div class="mini">BE HONEST WITH ME</div>
+<div class="question-card">
+<span class="heart">💗</span>
+<div class="micro">JUST ONE QUESTION</div>
 <h2>Do You Love Me?</h2>
-<p>Sakshi... dil se jawab dena. 🥺</p>
-<div class="choice-area" id="choiceArea">
-<button class="btn" id="yes" onclick="sayYes()">YES ❤️</button>
-<button class="btn" id="no">NO 💔</button>
+<p>Sakshi, dil se jawab dena... 🥺</p>
+<div class="choices" id="choices">
+<button class="pill" id="yes" onclick="sayYes()">YES ❤️</button>
+<button class="pill" id="no">NO 💔</button>
 </div>
 </div>
 </section>
 
-<div id="result">
+<div id="celebration">
 <div>
 <div style="font-size:65px">💐🫂✨</div>
 <h1>YOU SAID YES!</h1>
-<p>AB MERI SMILE KA REASON TUM HO. ❤️<br>
-I LOVE YOU SO MUCH, SAKSHI!</p>
-<div style="font-size:45px;margin-top:20px">💗🌸💗</div>
+<p>YOU JUST MADE THIS STORY MORE BEAUTIFUL.<br>I LOVE YOU SO MUCH, SAKSHI! ❤️</p>
+<div style="font-size:50px;margin-top:20px">💗🌸💗</div>
 </div>
 </div>
 
-<footer>EVERY PIXEL HAS A STORY • MADE FOR SAKSHI 💗</footer>
+<footer>MADE WITH FEELINGS • JUST FOR SAKSHI</footer>
 
-<!-- MUSIC -->
 <audio id="music" loop>
 <source src="music.mp3" type="audio/mpeg">
 </audio>
-<button class="music" id="musicBtn" onclick="toggleMusic()">♫</button>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">♫</button>
 
 <script>
-// LETTER BY LETTER NAME ANIMATION
-const nameLines=[
-"S💐","SA♥️","SAK💓","SAKS👾","SAKSHI💞",
-"SAKSHI I💞","SAKSHI I L✨","SAKSHI I LO❤️‍🩹",
-"SAKSHI I LOV🫀","SAKSHI I LOVE🤍",
-"SAKSHI I LOVE Y🖤","SAKSHI I LOVE YO🤎",
-"SAKSHI I LOVE YOU 🫂","SAKSHI I LOVE YOU S💌",
-"SAKSHI I LOVE YOU SO💝","SAKSHI I LOVE YOU SO M💟",
-"SAKSHI I LOVE YOU SO MU🌸","SAKSHI I LOVE YOU SO MUC🥀",
+// -------------------------------
+// VERTICAL LINE-BY-LINE REVEAL
+// -------------------------------
+const storyLines=[
+"S💐",
+"SA♥️",
+"SAK💓",
+"SAKS👾",
+"SAKSHI💞",
+"SAKSHI I💞",
+"SAKSHI I L✨",
+"SAKSHI I LO❤️‍🩹",
+"SAKSHI I LOV🫀",
+"SAKSHI I LOVE🤍",
+"SAKSHI I LOVE Y🖤",
+"SAKSHI I LOVE YO🤎",
+"SAKSHI I LOVE YOU 🫂",
+"SAKSHI I LOVE YOU S💌",
+"SAKSHI I LOVE YOU SO💝",
+"SAKSHI I LOVE YOU SO M💟",
+"SAKSHI I LOVE YOU SO MU🌸",
+"SAKSHI I LOVE YOU SO MUC🥀",
 "SAKSHI I LOVE YOU SO MUCH❣️"
 ];
 
-let current=0;
-function animateName(){
- if(current>=nameLines.length){
-  document.getElementById("nameNext").classList.add("show");
+const linesBox=document.getElementById("lines");
+let lineIndex=0;
+
+function addStoryLine(){
+ if(lineIndex>=storyLines.length){
+  setTimeout(()=>{
+   document.getElementById("lastWords").style.display="block";
+   document.getElementById("continueStory").classList.add("show");
+  },700);
   return;
  }
- const el=document.getElementById("nameText");
- el.animate(
-  [{opacity:0,transform:"translateY(15px) scale(.92)",filter:"blur(8px)"},
-   {opacity:1,transform:"translateY(0) scale(1)",filter:"blur(0)"}],
-  {duration:450,easing:"ease-out"}
- );
- el.textContent=nameLines[current];
- current++;
- setTimeout(animateName,650);
-}
-setTimeout(animateName,900);
 
-// PHOTO LOADING
-const grid=document.getElementById("memoryGrid");
-for(let i=1;i<=15;i++){
+ const line=document.createElement("div");
+ line.className="reveal-line";
+ line.textContent=storyLines[lineIndex];
+ linesBox.appendChild(line);
+ lineIndex++;
+ setTimeout(addStoryLine,450);
+}
+
+// Start animation when story section is reached
+let storyStarted=false;
+const storyObserver=new IntersectionObserver(entries=>{
+ if(entries[0].isIntersecting && !storyStarted){
+  storyStarted=true;
+  addStoryLine();
+ }
+},{threshold:.25});
+storyObserver.observe(document.getElementById("story"));
+
+// -------------------------------
+// PHOTO AUTO PATH FINDER
+// -------------------------------
+const photoGrid=document.getElementById("photoGrid");
+
+function photoCandidates(n){
+ const num=String(n).padStart(2,"0");
+ const names=[
+  `photo${n}.jpg`,`Photo${n}.jpg`,`PHOTO${n}.JPG`,
+  `photo${n}.jpeg`,`Photo${n}.jpeg`,
+  `photo${n}.png`,`Photo${n}.png`,
+  `photo${n}.webp`,`Photo${n}.webp`,
+  `sakshi${n}.jpg`,`Sakshi${n}.jpg`,
+  `Sakshi ${n}.jpg`,`sakshi${n}.jpeg`,
+  `${n}.jpg`,`${num}.jpg`,
+  `${n}.jpeg`,`${n}.png`,`${n}.webp`
+ ];
+ let paths=[];
+ names.forEach(name=>{
+  paths.push(name);
+  paths.push("photos/"+name);
+ });
+ return paths;
+}
+
+for(let n=1;n<=15;n++){
  const card=document.createElement("div");
- card.className="memory";
+ card.className="photo-card";
+
  const img=document.createElement("img");
- img.src=`photos/photo${i}.jpg`;
- img.alt="Sakshi memory "+i;
+ img.alt="Sakshi memory "+n;
  img.loading="lazy";
- img.onerror=()=>{img.style.display="none"};
- const title=document.createElement("span");
- title.textContent="A little memory "+i+" 💗";
- card.append(img,title);
- grid.appendChild(card);
+
+ const label=document.createElement("div");
+ label.className="photo-number";
+ label.textContent="MEMORY "+String(n).padStart(2,"0")+" ✦";
+
+ const missing=document.createElement("div");
+ missing.className="photo-missing";
+ missing.innerHTML=`<b>♡</b><span>PHOTO ${n}<br>FILE NOT FOUND</span>`;
+
+ const paths=photoCandidates(n);
+ let attempt=0;
+
+ function tryNext(){
+  if(attempt>=paths.length){
+   img.style.display="none";
+   missing.style.display="flex";
+   return;
+  }
+  img.src=paths[attempt++];
+ }
+ img.onload=()=>{missing.style.display="none";img.style.display="block"};
+ img.onerror=tryNext;
+
+ missing.style.display="flex";
+ card.append(img,missing,label);
+ photoGrid.appendChild(card);
+ tryNext();
 }
 
-// NAVIGATION
-function goMemories(){
- document.getElementById("memories").scrollIntoView({behavior:"smooth"});
+// -------------------------------
+// BUTTON NAVIGATION
+// -------------------------------
+function goGallery(){
+ document.getElementById("gallery").scrollIntoView({behavior:"smooth"});
 }
-function revealAnswer(){
- const el=document.getElementById("answerReveal");
- el.style.display="block";
- el.scrollIntoView({behavior:"smooth",block:"center"});
+function showAnswer(){
+ const answer=document.getElementById("answer");
+ answer.style.display="block";
+ setTimeout(()=>answer.scrollIntoView({behavior:"smooth",block:"center"}),100);
+}
+function goQuestion(){
+ document.getElementById("question").scrollIntoView({behavior:"smooth"});
 }
 
-// MUSIC - BROWSER REQUIRES USER INTERACTION
+// -------------------------------
+// MUSIC
+// -------------------------------
 const music=document.getElementById("music");
 const musicBtn=document.getElementById("musicBtn");
+
 function toggleMusic(){
  if(music.paused){
   music.play().then(()=>{
-   musicBtn.classList.add("playing");
+   musicBtn.classList.add("active");
    musicBtn.textContent="♫";
-  }).catch(()=>alert("Music file check karo: music.mp3"));
+  }).catch(()=>alert("music.mp3 file check karo."));
  }else{
   music.pause();
-  musicBtn.classList.remove("playing");
+  musicBtn.classList.remove("active");
  }
 }
 
-// NO BUTTON RUNS AWAY
+// -------------------------------
+// NO BUTTON ESCAPE
+// -------------------------------
 const no=document.getElementById("no");
-const area=document.getElementById("choiceArea");
-function runAway(){
- const maxX=Math.max(0,area.clientWidth-no.offsetWidth);
- const maxY=Math.max(0,area.clientHeight-no.offsetHeight);
+const choices=document.getElementById("choices");
+
+function escapeNo(){
+ const maxX=Math.max(0,choices.clientWidth-no.offsetWidth);
+ const maxY=Math.max(0,choices.clientHeight-no.offsetHeight);
  no.style.position="absolute";
  no.style.left=Math.random()*maxX+"px";
  no.style.top=Math.random()*maxY+"px";
 }
-no.addEventListener("mouseenter",runAway);
+no.addEventListener("mouseenter",escapeNo);
 no.addEventListener("touchstart",e=>{
- e.preventDefault();runAway();
+ e.preventDefault();
+ escapeNo();
 },{passive:false});
-no.addEventListener("click",runAway);
+no.addEventListener("click",escapeNo);
 
+// -------------------------------
 // YES CELEBRATION
+// -------------------------------
 function sayYes(){
- document.getElementById("result").style.display="flex";
- const emojis=["💗","🌸","💐","✨","🦋","💕"];
- for(let i=0;i<65;i++){
-  const el=document.createElement("div");
-  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-  el.style.cssText=
-   `position:fixed;z-index:101;left:${Math.random()*100}vw;top:-40px;font-size:${15+Math.random()*25}px;transition:transform ${2+Math.random()*2}s linear`;
-  document.body.appendChild(el);
-  setTimeout(()=>el.style.transform=`translateY(110vh) rotate(500deg)`,100);
-  setTimeout(()=>el.remove(),4500);
+ document.getElementById("celebration").style.display="flex";
+ const icons=["💗","🌸","💐","✨","🦋","💕"];
+ for(let i=0;i<70;i++){
+  const e=document.createElement("div");
+  e.textContent=icons[Math.floor(Math.random()*icons.length)];
+  e.style.cssText=
+   `position:fixed;z-index:110;top:-35px;left:${Math.random()*100}vw;font-size:${15+Math.random()*23}px;transition:transform ${2+Math.random()*2}s linear`;
+  document.body.appendChild(e);
+  setTimeout(()=>e.style.transform=`translateY(110vh) rotate(600deg)`,100);
+  setTimeout(()=>e.remove(),4500);
  }
 }
 </script>
