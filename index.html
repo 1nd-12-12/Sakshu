@@ -4,253 +4,448 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#190b19">
-<title>For Sakshi ❤️</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+<meta name="theme-color" content="#09040a">
+<title>Sakshi | Unfinished Story</title>
 
-:root{
- --bg:#190b19;--pink:#ffb4cb;--rose:#e879a3;
- --cream:#fff0e9;--muted:#d8b8c5;
-}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- background:radial-gradient(ellipse at 50% 0%,#55213e 0%,#241021 43%,#100812 100%);
- color:var(--cream);font-family:'DM Sans',sans-serif;
- overflow-x:hidden;min-height:100vh;
+ background:#09040a;color:#fff;
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(circle at 10% 30%,#f58bb51a,transparent 35%),
- radial-gradient(circle at 90% 80%,#9e4b9b20,transparent 35%);
+:root{--pink:#ff75ad;--rose:#ffb5d0}
+button{font-family:inherit;cursor:pointer}
+section{position:relative;min-height:100vh;overflow:hidden}
+#hero{
+ min-height:100svh;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ background:#100710;
 }
-#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-.petal{position:absolute;top:-30px;animation:fall linear infinite;opacity:.65}
-@keyframes fall{to{transform:translateY(110vh) rotate(650deg)}}
-.wrap{width:min(850px,92%);margin:auto;position:relative;z-index:2}
-.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 0}
-.eyebrow{letter-spacing:5px;font-size:10px;color:var(--pink);text-transform:uppercase}
-h1{
- font-family:'Cormorant Garamond',serif;font-weight:400;
- font-size:clamp(65px,17vw,125px);line-height:.9;
- margin:27px 0;color:#ffe5ed;
- text-shadow:0 0 45px #ff8eb74a;
+#heroVideo{
+ position:absolute;width:100%;height:100%;inset:0;
+ object-fit:cover;opacity:.45;
 }
-h1 em{color:var(--pink);font-weight:400}
-.subtitle{font-family:'Cormorant Garamond',serif;font-size:24px;color:#f7cbd9;line-height:1.5}
-.small{font-size:12px;color:var(--muted);line-height:1.9}
+.overlay{
+ position:absolute;inset:0;
+ background:linear-gradient(180deg,#08030a55,#10040c55 50%,#09040a);
+}
+.hero-content{position:relative;z-index:2;padding:25px}
+.tag{
+ font-size:9px;letter-spacing:7px;color:#ffb2d0;
+ text-transform:uppercase;
+}
+.hero-name{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(75px,18vw,160px);
+ font-weight:500;letter-spacing:5px;
+ background:linear-gradient(120deg,#fff,#ff80b8,#ffe1e9,#d68ba9);
+ background-size:300%;
+ -webkit-background-clip:text;color:transparent;
+ animation:shine 5s infinite;
+ filter:drop-shadow(0 0 25px #ff5b9b55);
+}
+@keyframes shine{
+ 0%,100%{background-position:0%}
+ 50%{background-position:100%}
+}
+.hero-line{
+ font:italic clamp(18px,4vw,28px) 'Cormorant Garamond',serif;
+ color:#ffe0eb;margin-top:10px;
+}
+.hero-bottom{
+ position:absolute;bottom:35px;left:0;right:0;
+ color:#ffb5d0;font-size:9px;letter-spacing:4px;
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{opacity:.4}}
+.glow{
+ position:absolute;width:250px;height:250px;border-radius:50%;
+ background:#ff438b30;filter:blur(90px);
+ pointer-events:none;
+}
+#nameScene{
+ min-height:100svh;display:grid;place-items:center;
+ text-align:center;
+ background:radial-gradient(ellipse at center,#3c102b,#160815 50%,#09040a);
+ padding:30px 15px;
+}
+.name-wrap{position:relative;z-index:2;width:100%}
+.mini{font-size:9px;letter-spacing:5px;color:#ffb1cf}
+#nameText{
+ font:clamp(29px,8vw,75px) 'Cormorant Garamond',serif;
+ color:#ffe0ed;margin:45px auto;
+ min-height:110px;
+ text-shadow:0 0 30px #ff5d9c;
+}
+.name-sub{
+ font:italic 20px 'Cormorant Garamond',serif;
+ color:#d9a6bd;
+}
+#nameNext{
+ margin-top:35px;opacity:0;pointer-events:none;
+ transition:1s;
+}
+#nameNext.show{opacity:1;pointer-events:auto}
 .btn{
- border:1px solid #ffb4cb75;background:linear-gradient(120deg,#e879a3,#9e477c);
- color:white;padding:15px 25px;border-radius:50px;
- font-size:12px;letter-spacing:1px;cursor:pointer;
- box-shadow:0 10px 35px #e879a333;transition:.3s;
+ border:1px solid #ff9bc4;
+ padding:15px 26px;border-radius:50px;
+ background:linear-gradient(120deg,#e94891,#792452);
+ color:white;font-size:10px;letter-spacing:2px;
+ box-shadow:0 0 30px #ff4e9950;
+ transition:.3s;
 }
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #e879a366}
-.section{padding:85px 0;text-align:center}
-.section-title{font:400 clamp(36px,8vw,57px)/1.1 'Cormorant Garamond',serif;margin:18px 0}
-.section-title em{color:var(--pink)}
-.card{
- background:linear-gradient(145deg,#ffffff0d,#ffffff04);
- border:1px solid #ffc0d51e;border-radius:25px;
- padding:30px 24px;backdrop-filter:blur(15px);
- box-shadow:0 15px 55px #00000025;
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 40px #ff4e9980}
+#memories{
+ padding:100px 18px;
+ background:linear-gradient(180deg,#09040a,#200b1c,#09040a);
 }
-.message{font:italic 24px/1.6 'Cormorant Garamond',serif;color:#ffe0e9}
-.divider{width:65px;height:1px;background:var(--rose);margin:25px auto}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:27px}
-.care{
- padding:22px 13px;border-radius:19px;
- background:#ffffff09;border:1px solid #ffc0d51e;
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{
+ font:clamp(43px,9vw,75px) 'Cormorant Garamond',serif;
+ color:#ffb2d0;font-weight:400;
 }
-.care .emoji{font-size:29px;margin-bottom:12px}
-.care h3{font:500 21px 'Cormorant Garamond',serif;color:#ffd9e5}
-.care p{font-size:11px;line-height:1.8;color:var(--muted);margin-top:7px}
-.moods{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
-.mood{
- background:#ffffff0b;border:1px solid #ffc0d544;
- border-radius:30px;padding:12px 17px;color:#ffe6ed;cursor:pointer;
+.section-head p{
+ color:#bfa3b3;font-size:10px;
+ letter-spacing:2px;margin-top:10px;
 }
-.mood:active{background:#b95880}
-#response{min-height:80px;margin-top:20px}
-.letter{font:21px/1.8 'Cormorant Garamond',serif;color:#ffe1eb;text-align:left}
-.letter strong{color:var(--pink)}
-footer{padding:45px 0 60px;text-align:center;color:#c99aac;font-size:11px;letter-spacing:2px}
-.hidden{display:none}
-.reveal{animation:reveal .8s ease both}
-@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-.heart{font-size:35px;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{transform:scale(1.2)}}
-.checks{text-align:left;margin-top:20px}
-.checks label{display:block;padding:14px 5px;border-bottom:1px solid #ffffff12;color:#f4d6e0;font-size:13px}
-.checks input{accent-color:#e879a3;margin-right:10px}
-@media(max-width:500px){
- .section{padding:65px 0}.grid{gap:9px}
- .care{padding:19px 9px}.card{padding:25px 18px}
+.memory-grid{
+ max-width:1050px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.memory{
+ position:relative;aspect-ratio:3/4;
+ overflow:hidden;border-radius:7px;
+ background:#291326;border:1px solid #ffb4d022;
+}
+.memory:nth-child(3n+2){transform:translateY(22px)}
+.memory img{
+ width:100%;height:100%;object-fit:cover;
+ transition:1s;opacity:.9;
+}
+.memory:hover img{transform:scale(1.12);opacity:1}
+.memory:after{
+ content:"";position:absolute;inset:40% 0 0;
+ background:linear-gradient(transparent,#09040a);
+}
+.memory span{
+ position:absolute;bottom:14px;left:13px;
+ z-index:2;font:italic 20px 'Cormorant Garamond',serif;
+}
+@media(min-width:700px){
+ .memory-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+}
+#letter{
+ min-height:100svh;display:grid;place-items:center;
+ padding:75px 20px;
+ background:
+ linear-gradient(#120610c9,#120610ed),
+ url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1600&q=85") center/cover fixed;
+}
+.letter-card{
+ width:100%;max-width:650px;
+ padding:clamp(28px,7vw,65px);
+ background:#ffffff0b;
+ border:1px solid #ffb2d044;
+ backdrop-filter:blur(15px);
+ box-shadow:0 20px 90px #0008;
+ text-align:center;
+}
+.letter-icon{font-size:38px;margin-bottom:25px}
+.letter-card h2{
+ font:italic clamp(36px,8vw,58px) 'Cormorant Garamond',serif;
+ color:#ffc0d8;margin-bottom:25px;
+}
+.letter-card p{
+ font:18px/1.9 'Cormorant Garamond',serif;
+ color:#f1d6e2;
+}
+.letter-sign{
+ margin:30px 0;color:#ff9fc6;
+ font:italic 23px 'Cormorant Garamond',serif;
+}
+#answerReveal{
+ display:none;margin-top:35px;
+ animation:fadeUp 1s ease;
+}
+#answerReveal h3{
+ font:italic clamp(35px,8vw,58px) 'Cormorant Garamond',serif;
+ color:#ffb2d0;
+ text-shadow:0 0 25px #ff5b9b55;
+}
+#answerReveal p{font-size:12px;margin-top:15px;color:#f3c8d9}
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+#question{
+ min-height:100svh;display:grid;place-items:center;
+ text-align:center;padding:25px;
+ background:radial-gradient(circle at center,#42132f,#170714 60%,#09040a);
+}
+.question-inner{width:100%;max-width:600px}
+.big-heart{
+ font-size:75px;display:block;
+ animation:beat 1.4s infinite;
+ filter:drop-shadow(0 0 25px #ff5b9b);
+}
+@keyframes beat{50%{transform:scale(1.2)}}
+.question-inner h2{
+ font:clamp(48px,10vw,85px) 'Cormorant Garamond',serif;
+ color:#ffb0cf;margin:20px 0;
+}
+.question-inner p{font-size:11px;color:#d5adbf;margin-bottom:35px}
+.choice-area{
+ height:90px;position:relative;
+ display:flex;align-items:center;justify-content:center;gap:20px;
+}
+#yes{background:linear-gradient(120deg,#f34d99,#922b6a)}
+#no{
+ background:#29202a;border:1px solid #aaa;
+ box-shadow:none;position:relative;
+}
+#result{
+ display:none;position:fixed;inset:0;z-index:100;
+ background:radial-gradient(circle,#531332,#10040c);
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+}
+#result h1{
+ font:clamp(48px,11vw,85px) 'Cormorant Garamond',serif;
+ color:#ffb2d0;
+}
+#result p{font-size:12px;line-height:2;margin-top:20px}
+.music{
+ position:fixed;z-index:50;bottom:18px;right:17px;
+ width:48px;height:48px;border-radius:50%;
+ border:1px solid #ffb2d0;background:#281022;
+ color:white;font-size:18px;
+ box-shadow:0 0 25px #ff5b9b55;
+}
+.music.playing{animation:beat 1s infinite}
+footer{
+ text-align:center;padding:25px;background:#080308;
+ color:#a78398;font-size:9px;letter-spacing:3px;
 }
 </style>
 </head>
+
 <body>
-<div id="petals"></div>
 
-<header class="hero wrap">
- <div>
-  <div class="eyebrow">A little universe made for you</div>
-  <div class="heart">♡</div>
-  <h1>Hey,<br><em>Sakshi.</em></h1>
-  <p class="subtitle">Aaj bas tumhara khayal rakhna hai. ❤️</p>
-  <p class="small" style="margin:15px 0 28px">
-   No pressure. No expectations.<br>
-   Just a little love, made especially for you.
-  </p>
-  <button class="btn" onclick="document.getElementById('care').scrollIntoView({behavior:'smooth'})">
-   OPEN YOUR LITTLE WORLD ♡
-  </button>
- </div>
-</header>
+<!-- CINEMATIC OPENING -->
+<section id="hero">
+<video id="heroVideo" autoplay muted loop playsinline>
+<source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+<div class="glow" style="top:15%;left:5%"></div>
+<div class="glow" style="bottom:10%;right:0"></div>
 
-<main>
-<section class="section wrap" id="care">
- <div class="eyebrow">01 — A gentle reminder</div>
- <h2 class="section-title">Dear <em>Sakshi,</em></h2>
- <div class="card">
-  <p class="message">
-   "I know these days might not be the easiest.
-   Maybe cramps, mood swings, tiredness…
-   But sweetheart, you don't have to pretend
-   to be okay all the time."
-  </p>
-  <div class="divider"></div>
-  <p class="small">
-   Aaj strong banne ki zaroorat nahi hai.
-   Rest karo, apna khayal rakho.
-   Tumhari comfort bhi important hai. 🥺
-  </p>
- </div>
+<div class="hero-content">
+<div class="tag">ONE NAME • A MILLION FEELINGS</div>
+<h1 class="hero-name">SAKSHI</h1>
+<p class="hero-line">Some stories are felt, not told. 💗</p>
+</div>
+<div class="hero-bottom">SCROLL TO FEEL THE STORY ↓</div>
 </section>
 
-<section class="section wrap">
- <div class="eyebrow">02 — Your comfort corner</div>
- <h2 class="section-title">A little care,<br><em>a lot of love.</em></h2>
- <div class="grid">
-  <div class="care">
-   <div class="emoji">☕</div>
-   <h3>Something Warm</h3>
-   <p>Warm drink ya hot chocolate. Jo tumhe achha lage.</p>
-  </div>
-  <div class="care">
-   <div class="emoji">🧸</div>
-   <h3>Cozy Time</h3>
-   <p>Favourite blanket, comfortable clothes and some rest.</p>
-  </div>
-  <div class="care">
-   <div class="emoji">🌷</div>
-   <h3>Be Gentle</h3>
-   <p>Khud par pressure mat daalo. Aaram se apna din bitana.</p>
-  </div>
-  <div class="care">
-   <div class="emoji">💗</div>
-   <h3>You're Precious</h3>
-   <p>Bad mood ho ya low energy, tum utni hi special ho.</p>
-  </div>
- </div>
+<!-- LETTER ANIMATION -->
+<section id="nameScene">
+<div class="name-wrap">
+<div class="mini">THIS LITTLE STORY HAS YOUR NAME</div>
+<div id="nameText">S💐</div>
+<p class="name-sub">And every letter has a feeling...</p>
+<button class="btn" id="nameNext" onclick="goMemories()">
+DISCOVER OUR LITTLE WORLD ↓
+</button>
+</div>
 </section>
 
-<section class="section wrap">
- <div class="eyebrow">03 — Your tiny checklist</div>
- <h2 class="section-title">Today's <em>self-love.</em></h2>
- <div class="card checks">
-  <label><input type="checkbox"> Paani piya? 💧</label>
-  <label><input type="checkbox"> Kuch tasty khaya? 🍓</label>
-  <label><input type="checkbox"> Thoda rest kiya? 🛌</label>
-  <label><input type="checkbox"> Khud ko smile di? 🌸</label>
-  <label><input type="checkbox"> Apne aap ko pyaar diya? ❤️</label>
- </div>
- <p class="small" style="margin-top:18px">No pressure, sweetheart. Ye competition nahi hai. ♡</p>
+<!-- PHOTO STORY -->
+<section id="memories">
+<div class="section-head">
+<h2>Little Pieces of You</h2>
+<p>15 PHOTOS • 15 LITTLE MOMENTS • ENDLESS FEELINGS</p>
+</div>
+<div class="memory-grid" id="memoryGrid"></div>
 </section>
 
-<section class="section wrap">
- <div class="eyebrow">04 — Tell me how you feel</div>
- <h2 class="section-title">What's your <em>mood?</em></h2>
- <p class="small">Choose your mood. I have something for you.</p>
- <div class="moods">
-  <button class="mood" onclick="mood('happy')">😊 Happy</button>
-  <button class="mood" onclick="mood('sad')">🥺 Sad</button>
-  <button class="mood" onclick="mood('angry')">😤 Angry</button>
-  <button class="mood" onclick="mood('tired')">😴 Tired</button>
-  <button class="mood" onclick="mood('love')">🥰 Need Love</button>
- </div>
- <div class="card" id="response">
-  <p class="message">Your feelings are welcome here. ♡</p>
- </div>
+<!-- PERSONAL NOTE -->
+<section id="letter">
+<div class="letter-card">
+<div class="letter-icon">💌</div>
+<div class="mini">A NOTE FROM MY HEART</div>
+<h2>Dear Sakshi...</h2>
+
+<p>
+Pata nahi kaise samjhaun ki tum mere liye kitni special ho.
+Kabhi kabhi kuch log bina kisi wajah ke chehre par smile le aate hain.
+Tum bhi unhi khoobsurat ehsaason mein se ek ho.
+
+Main koi perfect kahani nahi likh sakta,
+lekin agar kabhi apni kahani likhne ka mauka mila,
+toh usmein tumhara naam zaroor hoga.
+
+Bas itna kehna tha...
+tumhari khushi mere liye bahut maayne rakhti hai. 🌸
+</p>
+
+<div class="letter-sign">With lots of feelings... 💗</div>
+
+<button class="btn" onclick="revealAnswer()">
+ACHHA, EK BAAT BATAUN? 😩
+</button>
+
+<div id="answerReveal">
+<h3>BAS AAPKA SAATH 🫂❤️</h3>
+<p>Na koi perfect moment, na koi badi demand... bas aapka saath. 💐</p>
+<button class="btn" style="margin-top:25px"
+onclick="document.getElementById('question').scrollIntoView()">
+EK AAKHRI SAWAAL 💞
+</button>
+</div>
+</div>
 </section>
 
-<section class="section wrap">
- <div class="eyebrow">05 — Something from my heart</div>
- <h2 class="section-title">One last <em>thing...</em></h2>
- <div class="card">
-  <div class="heart">💌</div>
-  <p class="message" style="margin:15px 0">
-   "Can I tell you a little secret?"
-  </p>
-  <button class="btn" onclick="openLetter()">OPEN MY LETTER ♡</button>
-  <div id="letter" class="hidden" style="margin-top:28px">
-   <div class="divider"></div>
-   <p class="letter">
-    Dear Sakshi,<br><br>
-    I wish I could make every uncomfortable moment
-    a little easier for you.<br><br>
-    I wish I could send you your favourite chocolate,
-    bring you something warm and remind you to rest.<br><br>
-    But until then, here's a little reminder:
-    <strong>You are loved, you are beautiful,
-    and you deserve softness every single day.</strong><br><br>
-    You don't need to smile just for me.
-    You don't need to hide your pain.
-    Just be yourself, okay?<br><br>
-    Get well, my favourite human. ❤️<br><br>
-    <strong>With all my love,<br>Your Aryan ♡</strong>
-   </p>
-  </div>
- </div>
+<!-- FINAL QUESTION -->
+<section id="question">
+<div class="question-inner">
+<span class="big-heart">💗</span>
+<div class="mini">BE HONEST WITH ME</div>
+<h2>Do You Love Me?</h2>
+<p>Sakshi... dil se jawab dena. 🥺</p>
+<div class="choice-area" id="choiceArea">
+<button class="btn" id="yes" onclick="sayYes()">YES ❤️</button>
+<button class="btn" id="no">NO 💔</button>
+</div>
+</div>
 </section>
-</main>
 
-<footer>
- MADE WITH LOVE, JUST FOR SAKSHI ♡<br><br>
- <span style="font-family:'Cormorant Garamond';font-size:22px;color:#ffb4cb">
-  You deserve all the love in the world.
- </span>
-</footer>
+<div id="result">
+<div>
+<div style="font-size:65px">💐🫂✨</div>
+<h1>YOU SAID YES!</h1>
+<p>AB MERI SMILE KA REASON TUM HO. ❤️<br>
+I LOVE YOU SO MUCH, SAKSHI!</p>
+<div style="font-size:45px;margin-top:20px">💗🌸💗</div>
+</div>
+</div>
+
+<footer>EVERY PIXEL HAS A STORY • MADE FOR SAKSHI 💗</footer>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫</button>
 
 <script>
-const messages={
- happy:"Awww! Keep that beautiful smile, Sakshi. You deserve all the happiness in this world. 💗",
- sad:"Come here, virtual hug! 🫂 You don't have to explain everything. It's okay to have a difficult day. I'm sending you the biggest hug.",
- angry:"Okay princess, today the world can wait. 😭 Take a breath, get comfy and remember: your feelings are valid. ❤️",
- tired:"Rest, baby. No extra work, no pressure. You deserve a peaceful little nap. 🧸",
- love:"Sending you a thousand hugs, endless kisses and one very big reminder: YOU ARE SO SPECIAL. 💋"
-};
-function mood(type){
- const box=document.getElementById('response');
- box.innerHTML='<p class="message reveal">'+messages[type]+'</p>';
+// LETTER BY LETTER NAME ANIMATION
+const nameLines=[
+"S💐","SA♥️","SAK💓","SAKS👾","SAKSHI💞",
+"SAKSHI I💞","SAKSHI I L✨","SAKSHI I LO❤️‍🩹",
+"SAKSHI I LOV🫀","SAKSHI I LOVE🤍",
+"SAKSHI I LOVE Y🖤","SAKSHI I LOVE YO🤎",
+"SAKSHI I LOVE YOU 🫂","SAKSHI I LOVE YOU S💌",
+"SAKSHI I LOVE YOU SO💝","SAKSHI I LOVE YOU SO M💟",
+"SAKSHI I LOVE YOU SO MU🌸","SAKSHI I LOVE YOU SO MUC🥀",
+"SAKSHI I LOVE YOU SO MUCH❣️"
+];
+
+let current=0;
+function animateName(){
+ if(current>=nameLines.length){
+  document.getElementById("nameNext").classList.add("show");
+  return;
+ }
+ const el=document.getElementById("nameText");
+ el.animate(
+  [{opacity:0,transform:"translateY(15px) scale(.92)",filter:"blur(8px)"},
+   {opacity:1,transform:"translateY(0) scale(1)",filter:"blur(0)"}],
+  {duration:450,easing:"ease-out"}
+ );
+ el.textContent=nameLines[current];
+ current++;
+ setTimeout(animateName,650);
 }
-function openLetter(){
- const el=document.getElementById('letter');
- el.classList.remove('hidden');
- el.classList.add('reveal');
- el.scrollIntoView({behavior:'smooth',block:'nearest'});
+setTimeout(animateName,900);
+
+// PHOTO LOADING
+const grid=document.getElementById("memoryGrid");
+for(let i=1;i<=15;i++){
+ const card=document.createElement("div");
+ card.className="memory";
+ const img=document.createElement("img");
+ img.src=`photos/photo${i}.jpg`;
+ img.alt="Sakshi memory "+i;
+ img.loading="lazy";
+ img.onerror=()=>{img.style.display="none"};
+ const title=document.createElement("span");
+ title.textContent="A little memory "+i+" 💗";
+ card.append(img,title);
+ grid.appendChild(card);
 }
-const container=document.getElementById('petals');
-const symbols=['🌸','♡','✿','💗'];
-for(let i=0;i<22;i++){
- const p=document.createElement('span');
- p.className='petal';
- p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
- p.style.left=Math.random()*100+'%';
- p.style.animationDuration=(9+Math.random()*12)+'s';
- p.style.animationDelay=(-Math.random()*18)+'s';
- p.style.fontSize=(10+Math.random()*13)+'px';
- container.appendChild(p);
+
+// NAVIGATION
+function goMemories(){
+ document.getElementById("memories").scrollIntoView({behavior:"smooth"});
+}
+function revealAnswer(){
+ const el=document.getElementById("answerReveal");
+ el.style.display="block";
+ el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+// MUSIC - BROWSER REQUIRES USER INTERACTION
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+function toggleMusic(){
+ if(music.paused){
+  music.play().then(()=>{
+   musicBtn.classList.add("playing");
+   musicBtn.textContent="♫";
+  }).catch(()=>alert("Music file check karo: music.mp3"));
+ }else{
+  music.pause();
+  musicBtn.classList.remove("playing");
+ }
+}
+
+// NO BUTTON RUNS AWAY
+const no=document.getElementById("no");
+const area=document.getElementById("choiceArea");
+function runAway(){
+ const maxX=Math.max(0,area.clientWidth-no.offsetWidth);
+ const maxY=Math.max(0,area.clientHeight-no.offsetHeight);
+ no.style.position="absolute";
+ no.style.left=Math.random()*maxX+"px";
+ no.style.top=Math.random()*maxY+"px";
+}
+no.addEventListener("mouseenter",runAway);
+no.addEventListener("touchstart",e=>{
+ e.preventDefault();runAway();
+},{passive:false});
+no.addEventListener("click",runAway);
+
+// YES CELEBRATION
+function sayYes(){
+ document.getElementById("result").style.display="flex";
+ const emojis=["💗","🌸","💐","✨","🦋","💕"];
+ for(let i=0;i<65;i++){
+  const el=document.createElement("div");
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=
+   `position:fixed;z-index:101;left:${Math.random()*100}vw;top:-40px;font-size:${15+Math.random()*25}px;transition:transform ${2+Math.random()*2}s linear`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.style.transform=`translateY(110vh) rotate(500deg)`,100);
+  setTimeout(()=>el.remove(),4500);
+ }
 }
 </script>
 </body>
